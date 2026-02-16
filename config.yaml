@@ -1,0 +1,51 @@
+# Scanner configuration file
+# All settings have sensible defaults — only override what you need.
+
+scanner:
+  # Root directory to scan (Windows user profiles).
+  root_path: "C:\\Users"
+
+  # Number of concurrent file-hashing workers.
+  # Default: half of available CPU cores.
+  max_workers: 4
+
+  # Maximum CPU utilisation (0.0–1.0). 0.5 = 50%.
+  cpu_percent_limit: 0.5
+
+  # Do not follow symbolic links.
+  follow_symlinks: false
+
+  # Directory names to skip (case-insensitive).
+  ignored_dirs:
+    - "AppData"
+    - "Application Data"
+    - "Local Settings"
+    - "$Recycle.Bin"
+    - "System Volume Information"
+    - "ProgramData"
+    - "Windows"
+    - "node_modules"
+    - ".git"
+    - ".vs"
+    - "__pycache__"
+
+analyzer:
+  # Flag files larger than this many bytes (500 MB).
+  large_file_size_bytes: 524288000
+
+  # Skip hashing files smaller than this (bytes). Set to 1 to hash everything.
+  min_duplicate_size: 1
+
+reporter:
+  # Path for the JSON report output.
+  json_output_path: "scan_results.json"
+
+  # Also print a summary to the console.
+  print_to_console: true
+
+logger:
+  # Minimum log level: debug, info, warn, error.
+  level: "info"
+
+  # Log file path. Use "stdout" for console-only logging.
+  output_path: "scanner.log"
